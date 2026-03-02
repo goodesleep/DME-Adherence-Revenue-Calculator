@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sanusom Revenue Calculator</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Inter',sans-serif;background:#1a1a2e;color:#1E293B;display:flex;justify-content:center;align-items:center;min-height:100vh;padding:20px;}
+.wrap{width:100%;max-width:900px;background:#F8FAFC;border-radius:16px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,0.3);}
+.header{background:linear-gradient(135deg,#1E2A5E 0%,#2E3F96 40%,#4A6CF7 100%);padding:28px 36px;display:flex;align-items:center;gap:18px;}
+.title{font-size:32px;font-weight:900;color:#fff;letter-spacing:-1px;}
+.sub{font-size:12px;letter-spacing:6px;text-transform:uppercase;color:rgba(255,255,255,0.5);font-weight:500;margin-top:2px;}
+.body{padding:28px 36px;}
+.inputs{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-bottom:24px;}
+.inp{display:flex;flex-direction:column;gap:6px;position:relative;}
+.inp label{font-size:11px;font-weight:700;color:#94A3B8;text-transform:uppercase;letter-spacing:1.5px;min-height:32px;display:flex;align-items:flex-end;}
+.inp .iw{position:relative;}
+.inp .iw input{width:100%;padding-right:30px;}
+.inp .iw .sfx{position:absolute;right:12px;top:50%;transform:translateY(-50%);font-size:14px;font-weight:700;color:#94A3B8;pointer-events:none;}
+.inp .iw .pfx{position:absolute;left:12px;top:50%;transform:translateY(-50%);font-size:14px;font-weight:700;color:#94A3B8;pointer-events:none;}
+.inp .iw input.has-pfx{padding-left:24px;}
+.inp input{padding:10px 12px;border:1px solid #E2E8F0;border-radius:10px;font-size:16px;font-weight:700;color:#5A6FB8;font-family:'Inter',sans-serif;background:#fff;outline:none;width:100%;}
+.inp input:focus{border-color:#818CF8;box-shadow:0 0 0 3px rgba(74,108,247,0.1);}
+.tbl{background:#fff;border:1px solid #E2E8F0;border-radius:16px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,0.04);margin-bottom:16px;}
+.t-hdr{padding:12px 20px;background:#EEF2FF;border-bottom:1px solid #C7D2FE;font-size:12px;font-weight:700;color:#3B51C4;text-transform:uppercase;letter-spacing:2px;}
+.t-cols{display:grid;grid-template-columns:1.2fr 1fr 1fr;font-size:10px;font-weight:700;color:#94A3B8;text-transform:uppercase;letter-spacing:1px;padding:10px 20px 6px;border-bottom:1px solid #E2E8F0;}
+.t-cols div:nth-child(2),.t-cols div:nth-child(3){text-align:right;}
+.t-row{display:grid;grid-template-columns:1.2fr 1fr 1fr;padding:8px 20px;font-size:14px;color:#475569;border-bottom:1px solid #E2E8F0;}
+.t-row.hi{background:#EEF2FF;}
+.t-row .lb{font-weight:600;}
+.t-row .lb span{font-size:11px;color:#94A3B8;font-weight:500;}
+.t-row .lb span b{color:#15803d;font-weight:700;}
+.t-row .lb span i{font-style:normal;color:#c2410c;font-weight:700;}
+.t-row .v{text-align:right;color:#c2410c;}
+.t-row .vs{text-align:right;font-weight:600;color:#15803d;}
+.t-row.tot{padding:10px 20px;background:#EEF2FF;font-weight:700;color:#2E3F96;}
+.t-row.tot .v{font-size:17px;color:#9a3412;}
+.t-row.tot .vs{font-size:17px;color:#166534;}
+.sum{display:flex;gap:16px;align-items:stretch;margin-bottom:12px;}
+.sb{flex:1;background:#fff;border:1px solid #E2E8F0;border-radius:14px;padding:16px;text-align:center;}
+.sb .tp{font-size:10px;font-weight:700;color:#94A3B8;text-transform:uppercase;letter-spacing:2px;}
+.sb .nums{display:flex;justify-content:center;gap:24px;margin-top:10px;}
+.sb .lbl{font-size:12px;color:#94A3B8;font-weight:600;}
+.sb .bg{font-size:26px;font-weight:900;}
+.sb .bg.d{color:#c2410c;}
+.sb .bg.s{color:#16a34a;}
+.sb .dv{width:1px;background:#E2E8F0;}
+.ab{background:#16a34a;color:#fff;border-radius:14px;padding:16px 28px;text-align:center;display:flex;flex-direction:column;justify-content:center;}
+.ab .tp{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:2px;opacity:0.7;}
+.ab .bg{font-size:32px;font-weight:900;line-height:1.2;}
+.ab .sm{font-size:11px;opacity:0.7;}
+.foot{font-size:10px;color:#94A3B8;}
+@media(max-width:700px){
+  .inputs{grid-template-columns:1fr 1fr 1fr;gap:12px;}
+  .sum{flex-direction:column;gap:12px;}
+  .body{padding:20px 18px;}
+  .header{padding:20px 18px;}
+  .title{font-size:24px;}
+  .t-row{font-size:12px;padding:6px 14px;}
+  .t-row.tot .v,.t-row.tot .vs{font-size:14px;}
+  .sb .bg{font-size:22px;}
+  .ab .bg{font-size:26px;}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="header">
+    <svg width="50" height="50" viewBox="0 0 70 70" fill="none"><circle cx="35" cy="35" r="33" stroke="rgba(255,255,255,0.6)" stroke-width="3.5" fill="rgba(255,255,255,0.08)"/><circle cx="35" cy="35" r="26" stroke="rgba(255,255,255,0.2)" stroke-width="2" fill="none"/><path d="M20 36 L30 46 L50 26" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+    <div><div class="title">Sanusom</div><div class="sub">Revenue Calculator</div></div>
+  </div>
+  <div class="body">
+    <div class="inputs">
+      <div class="inp"><label>Setups / Month</label><input type="number" id="i1" value="250"></div>
+      <div class="inp"><label>Current Compliance %</label><div class="iw"><input type="number" id="i2" value="73" min="1" max="99"><span class="sfx">%</span></div></div>
+      <div class="inp"><label>Avg. Machine Revenue</label><div class="iw"><span class="pfx">$</span><input type="number" id="i3" value="950" class="has-pfx"></div></div>
+      <div class="inp"><label>Avg. Resupply Revenue</label><div class="iw"><span class="pfx">$</span><input type="number" id="i4" value="220" class="has-pfx"></div></div>
+      <div class="inp"><label>Reorders / Year</label><input type="number" id="i5" value="2.8" step="0.1"></div>
+    </div>
+    <div class="tbl">
+      <div class="t-hdr">Revenue per Patient</div>
+      <div class="t-cols"><div></div><div>DME Average</div><div>With Sanusom</div></div>
+      <div class="t-row hi"><div class="lb">Machine Revenue <span id="p0"></span></div><div class="v" id="d0"></div><div class="vs" id="s0"></div></div>
+      <div class="t-row"><div class="lb">Resupply Year 1 <span id="p1"></span></div><div class="v" id="d1"></div><div class="vs" id="s1"></div></div>
+      <div class="t-row"><div class="lb">Resupply Year 2 <span id="p2"></span></div><div class="v" id="d2"></div><div class="vs" id="s2"></div></div>
+      <div class="t-row"><div class="lb">Resupply Year 3 <span id="p3"></span></div><div class="v" id="d3"></div><div class="vs" id="s3"></div></div>
+      <div class="t-row"><div class="lb">Resupply Year 4 <span id="p4"></span></div><div class="v" id="d4"></div><div class="vs" id="s4"></div></div>
+      <div class="t-row tot"><div class="lb">Total per Patient</div><div class="v" id="td"></div><div class="vs" id="ts"></div></div>
+    </div>
+    <div class="sum">
+      <div class="sb">
+        <div class="tp" id="pt"></div>
+        <div class="nums">
+          <div><div class="lbl">DME Average</div><div class="bg d" id="sd"></div></div>
+          <div class="dv"></div>
+          <div><div class="lbl">With Sanusom</div><div class="bg s" id="ss"></div></div>
+        </div>
+      </div>
+      <div class="ab">
+        <div class="tp">Additional Revenue</div>
+        <div class="bg" id="sa"></div>
+        <div class="sm" id="sm"></div>
+      </div>
+    </div>
+    <div class="foot">* Machine: avg. revenue per compliant patient. Resupply: avg. revenue per reorder adjusted for attrition.</div>
+    <div class="foot" style="margin-top:4px;">** Sanusom adherence and retention improvements are based on historical averages across Sanusom partner DMEs.</div>
+  </div>
+</div>
+<script>
+var BC=73;
+var CL=1.137;
+var BR=[42,34,28,22];
+var RL=[1.429,1.529,1.607,1.818];
+function $(id){return document.getElementById(id);}
+function fm(n){return "$"+Math.round(n).toLocaleString();}
+function fM(n){if(n>=1e6)return "$"+(n/1e6).toFixed(2)+"M";if(n>=1e3)return "$"+Math.round(n/1e3)+"K";return fm(n);}
+function cp(v){return Math.min(v,99);}
+function run(){
+var se=parseFloat($("i1").value)||0;
+var co=parseFloat($("i2").value)||73;
+var ma=parseFloat($("i3").value)||0;
+var re=parseFloat($("i4").value)||0;
+var ro=parseFloat($("i5").value)||0;
+var ar=re*ro;
+var dc=co/100;
+var sc=cp(co*CL)/100;
+$("p0").innerHTML="(<i>"+Math.round(dc*100)+"%</i> / <b>"+Math.round(sc*100)+"%</b>)";
+var md=Math.round(dc*ma);
+var ms=Math.round(sc*ma);
+$("d0").textContent=fm(md);
+$("s0").textContent=fm(ms);
+var td=md,ts=ms;
+var k=co/BC;
+for(var i=0;i<4;i++){
+var dr=cp(Math.round(BR[i]*k));
+var sr=cp(Math.round(dr*RL[i]));
+var dv=Math.round(dr/100*ar);
+var sv=Math.round(sr/100*ar);
+$("p"+(i+1)).innerHTML="(<i>"+dr+"%</i> / <b>"+sr+"%</b>)";
+$("d"+(i+1)).textContent=fm(dv);
+$("s"+(i+1)).textContent=fm(sv);
+td+=dv;ts+=sv;
+}
+$("td").textContent=fm(td);
+$("ts").textContent=fm(ts);
+var pt=se*12;
+$("pt").textContent=se+" / Month x 12 = "+pt.toLocaleString()+" Patients";
+var tD=td*pt,tS=ts*pt,df=tS-tD;
+$("sd").textContent=fM(tD);
+$("ss").textContent=fM(tS);
+$("sa").textContent=fM(df);
+var mo=Math.round(df/48);
+$("sm").textContent="over 4 years - "+fM(mo)+"/month";
+}
+$("i1").oninput=run;
+$("i2").oninput=run;
+$("i3").oninput=run;
+$("i4").oninput=run;
+$("i5").oninput=run;
+run();
+</script>
+</body></html>
